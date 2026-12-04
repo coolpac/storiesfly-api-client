@@ -132,7 +132,7 @@ test("paginate works with every paged method and sends its own path", async () =
   const walks: [AsyncGenerator<unknown>, string][] = [
     [client.paginate(client.user.posts, { username: "a" }), "/api/v1/user/posts"],
     [client.paginate(client.post.comments, { code: "DcyLOLIEdy7" }), "/api/v1/post/comments"],
-    [client.paginate(client.hashtag.posts, { name: "coffee", sort: "recent" }), "/api/v1/hashtag/posts"],
+    [client.paginate(client.hashtag.posts, { name: "coffee", sort: "reels" }), "/api/v1/hashtag/posts"],
     [client.paginate(client.search.users, { q: "coffee" }), "/api/v1/search/users"],
     [client.paginate(client.shop.products, { collection_id: "curated-1-2" }), "/api/v1/shop/products"],
   ];

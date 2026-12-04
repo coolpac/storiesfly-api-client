@@ -7,13 +7,15 @@ info:
   description: |-
     Public Instagram and TikTok data over HTTP: 46 data endpoints for profiles, posts, reels, stories, highlights, comments, followers, hashtags, places and search, TikTok videos without the watermark, profiles, videos, stories, followers, following and reposts, a download endpoint for the files of a post at a fixed low price (x-price), and a free `account` call that shows your balance.
 
-    Send your key in the X-Api-Key header. One API, one key, one balance, two ways a call is priced: a data call costs units at your level's rate (x-units on each operation, 0 for the account call), and an operation with x-price is sold at that fixed price at every level. Free units are spent before your balance; a call with x-price uses one free unit.
+    Send your key in the X-Api-Key header. One API, one key, one balance, two ways a call is priced: an Instagram data call costs units at your level's rate (x-units on each operation, 0 for the account call), and an operation with x-price is sold at that fixed price at every level. Every TikTok operation and the download operation carry x-price. Free units are spent before your balance; a call with x-price uses one free unit.
 
     A call that finds nothing, or reaches a private account, is charged. A call that fails on our side is refunded.
 
     Lists come a page at a time: pass the next_cursor of one page back as cursor to get the next. Page size follows Instagram and varies by endpoint, except where an operation sets x-page-size. On the TikTok operations it follows TikTok.
 
     Prices and rate limits for each level: https://storiesfly.com/developers/pricing
+
+    No key? An AI agent can pay for a single call with x402 (v2): call without X-Api-Key, get 402 with the PAYMENT-REQUIRED header, pay in USDC on Base and repeat the call with PAYMENT-SIGNATURE. Every endpoint except account, $0.01 a call (an API key is cheaper for volume). Charged only for a call we bill (a result, nothing found, a private account). For volume, top up a balance from the same wallet with x402 (POST /api/v1/billing/wallet-topup?amount_usd=1, whole dollars from 1): the first top-up returns an API key, and calls then cost the ordinary rate.
 servers:
   - url: https://storiesfly.com/api/v1
 security:
@@ -2270,7 +2272,7 @@ paths:
       tags:
         - Hashtags
       summary: "Posts under a hashtag: top, recent or reels"
-      description: Posts under a hashtag, a page at a time. sort is top (default), recent or reels. Pass next_cursor back as cursor, with the same sort, for the next page. Page size follows Instagram and varies by endpoint.
+      description: "Posts under a hashtag as Instagram ranks them, a page at a time. sort is top (default: posts and reels) or reels (reels only). Pass next_cursor back as cursor, with the same sort, for the next page. Page size follows Instagram and varies by endpoint."
       parameters:
         - name: name
           in: query
@@ -2282,13 +2284,12 @@ paths:
         - name: sort
           in: query
           required: false
-          description: "Which posts: top, recent or reels. Top when left out."
+          description: "Which posts: top (posts and reels) or reels. Top when left out."
           schema:
             type: string
             maxLength: 20
             enum:
               - top
-              - recent
               - reels
             default: top
         - name: cursor
@@ -2323,61 +2324,74 @@ paths:
                 name: sunset
                 sort: top
                 posts:
-                  - id: "4008759724161160248"
-                    shortcode: Deh-brUhNQ4
-                    url: https://www.instagram.com/reel/Deh-brUhNQ4/
+                  - id: "3380156915588463035"
+                    shortcode: C7ous5Ouvm7
+                    url: https://www.instagram.com/reel/C7ous5Ouvm7/
                     owner:
-                      id: "599856410"
-                      username: diariodagrazy
-                    taken_at: 1792101520
-                    taken_at_iso: 2026-10-15T21:58:40.000Z
-                    caption: E nessas curvas que você se perde ....
+                      id: "178071216"
+                      username: ronie_sunsetlover
+                    taken_at: 1717166139
+                    taken_at_iso: 2024-05-31T14:35:39.000Z
+                    caption: |-
+                      “Sunsets are my refuge, my sanctuary of inner peace.”
+                      ❤️‍🔥🌅🌊
+                      •
+                      •
+                      #beachlife_naturelover 
+                      #sunsetlover #sunrisechaser
+                      #cloudlover #coastalliving
+                      #oceanphotog…
                     media_type: reel
                     pinned: false
-                    thumbnail_url: https://scontent-sea5-1.cdninstagram.com/v/t51.71878-15/851829779_1770583013990215_835716211381604570_n.jpg
+                    thumbnail_url: https://scontent-dfw6-1.cdninstagram.com/v/t51.71878-15/503843500_1998284320701463_841383452820314258_n.jpg
                     media:
-                      - id: "4008759724161160248"
+                      - id: "3380156915588463035"
                         type: video
-                        image_url: https://scontent-sea5-1.cdninstagram.com/v/t51.71878-15/851829779_1770583013990215_835716211381604570_n.jpg
-                        video_url: https://scontent-sea5-1.cdninstagram.com/o1/v/t2/f2/m86/AQP0Sz4ySoZQjh4BV91pgVydMhbTkDhspKz8cCMaanWDIOm2zWLj-SKbuscyzel4YGkPuZgW9yHQVPVDp5qLN2s070NbV1nUSuf2vZg…
-                        width: 1080
-                        height: 1920
-                        video_duration: 7.012
-                    likes: 287
-                    comments: 11
-                    shares: 9
-                    reposts: 2
-                    views: 14731
-                    saves: 62
-                    video_duration: 7.012
+                        image_url: https://scontent-dfw6-1.cdninstagram.com/v/t51.71878-15/503843500_1998284320701463_841383452820314258_n.jpg
+                        video_url: https://scontent-dfw5-2.cdninstagram.com/o1/v/t2/f2/m82/AQOU_qhejHvTOeW0_KcPcGGCdu9Z8drN8jAVVJ0t4-wU55pFbj4bFWdETIdDBqAJAUla6K-UGtuaK1TkMWfPBL4Y-ZG48Jw2OjSPIjQ…
+                        width: 720
+                        height: 1280
+                        video_duration: 8.066
+                    likes: 1164616
+                    comments: 3007
+                    shares: 4333
+                    reposts: 1433
+                    views: 27960545
+                    saves: null
+                    video_duration: 8.066
                     counts_hidden: false
-                  - id: "4008916553093152070"
-                    shortcode: DeiiF1pTP1G
-                    url: https://www.instagram.com/reel/DeiiF1pTP1G/
+                  - id: "3531645740114264147"
+                    shortcode: DEC7RbUCEBT
+                    url: https://www.instagram.com/reel/DEC7RbUCEBT/
                     owner:
-                      id: "78263752112"
-                      username: halikar_1234_
-                    taken_at: 1792120157
-                    taken_at_iso: 2026-10-16T03:09:17.000Z
-                    caption: "#kannada #sunset #karunadaraitha #loveyourself #ootd"
+                      id: "3315577199"
+                      username: kenneth.stst
+                    taken_at: 1735478078
+                    taken_at_iso: 2024-12-29T13:14:38.000Z
+                    caption: |-
+                      Is this heaven?? 
+
+                      @vivavsamanabywyndham 
+
+                      #viral #fyp #dominicana #dominican #paradise #beach #beachlife #sunset #beautiful
                     media_type: reel
                     pinned: false
-                    thumbnail_url: https://scontent-sea5-1.cdninstagram.com/v/t51.71878-15/850988769_1576531443779323_6357846782779890581_n.jpg
+                    thumbnail_url: https://scontent-dfw5-1.cdninstagram.com/v/t51.75761-15/470914565_18380784592105200_8972535487421849148_n.jpg
                     media:
-                      - id: "4008916553093152070"
+                      - id: "3531645740114264147"
                         type: video
-                        image_url: https://scontent-sea5-1.cdninstagram.com/v/t51.71878-15/850988769_1576531443779323_6357846782779890581_n.jpg
-                        video_url: https://scontent-sea5-1.cdninstagram.com/o1/v/t2/f2/m86/AQNJs-FhWyVrGeRRVI81Gjdjm0-rLXG904i0ml_fyzq_WS5G02eoffEVVF5d_-wZouUcgDiHjs8W29AErB3Y7cj_tRdJ7NGkzRhR7n4…
-                        width: 1080
-                        height: 1920
-                        video_duration: 26.308
-                    likes: 865
-                    comments: 3
-                    shares: 36
-                    reposts: 6
-                    views: 11091
-                    saves: 8
-                    video_duration: 26.308
+                        image_url: https://scontent-dfw5-1.cdninstagram.com/v/t51.75761-15/470914565_18380784592105200_8972535487421849148_n.jpg
+                        video_url: https://scontent-dfw6-2.cdninstagram.com/o1/v/t2/f2/m367/AQN7WfvRbu9F6BZ4Dlyt2FnbxDTh0zzeDFwiKcPHgIOYXSLuSW0e6uZj0DRibkz7wTYEZyzpsEeO_bmgHOtcgAh10X3Q13nkL9_22b…
+                        width: 720
+                        height: 1280
+                        video_duration: 9.867
+                    likes: 907797
+                    comments: 807
+                    shares: 36407
+                    reposts: 7768
+                    views: 6555279
+                    saves: null
+                    video_duration: 9.867
                     counts_hidden: false
                 next_cursor: c1.ryg6VkAgkE2BcPyGM0q6ADwLG1KAGWvXyxXcleap6rtdnm6USXXD4rRRujLUjticHxS2vixe2jbdlG4LggGvIE1ISp6sYLXI6XWcb66UIrM_RMPDKCUhQylnCgNoMsPrfzM
                 has_more: true
@@ -2988,7 +3002,7 @@ paths:
       tags:
         - Search
       summary: Find reels for a text
-      description: "Finds reels for a text (q): caption, video, time and counts. Pass next_cursor back as cursor for the next page. Page size follows Instagram and varies by endpoint."
+      description: "Finds reels for a text (q): caption, video, time and counts. A page holds the reels among Instagram's top results, so it can be short. Pass next_cursor back as cursor for the next page. Page size follows Instagram and varies by endpoint."
       parameters:
         - name: q
           in: query
@@ -3028,65 +3042,79 @@ paths:
                 type: object
               example:
                 posts:
-                  - id: "4003633000379481394"
-                    shortcode: DePwwBupn0y
-                    url: https://www.instagram.com/reel/DePwwBupn0y/
+                  - id: "3775388867949170453"
+                    shortcode: DRk4CwrEw8V
+                    url: https://www.instagram.com/reel/DRk4CwrEw8V/
                     owner:
-                      id: "327288580"
-                      username: adriaccopa
-                    taken_at: 1791490336
-                    taken_at_iso: 2026-10-08T20:12:16.000Z
-                    caption: Spanish Latte ☕️🥛This delightful drink combines the sweetness of condensed milk and richness  of double espresso flavor. Mix with ice cubes to taste for a rea…
-                    media_type: reel
-                    pinned: false
-                    thumbnail_url: https://instagram.fsjc1-4.fna.fbcdn.net/v/t51.71878-15/835596390_2207723176833877_3906341833166463548_n.jpg
-                    media:
-                      - id: "4003633000379481394"
-                        type: video
-                        image_url: https://instagram.fsjc1-4.fna.fbcdn.net/v/t51.71878-15/835596390_2207723176833877_3906341833166463548_n.jpg
-                        video_url: https://instagram.fsjc1-4.fna.fbcdn.net/o1/v/t2/f2/m86/AQPJtIMMugvD0BfPVA1uy7jUONSdZmOu_AaZLrmo9urQDhDYTFqO-1iqfMSn-4f95rWKplUQYae-qZPyNdqoP-zn3Yexb7EHN9A8TqE.…
-                        width: 1080
-                        height: 1920
-                        video_duration: 16.252
-                    likes: 94966
-                    comments: 241
-                    shares: 9374
-                    reposts: 1199
-                    views: 6423092
-                    saves: 12361
-                    video_duration: 16.252
-                    counts_hidden: false
-                  - id: "3996898910693261359"
-                    shortcode: Dd31mH_BIAv
-                    url: https://www.instagram.com/reel/Dd31mH_BIAv/
-                    owner:
-                      id: "35083438009"
-                      username: living.withsara
-                    taken_at: 1790687549
-                    taken_at_iso: 2026-09-29T13:12:29.000Z
+                      id: "64267544477"
+                      username: etetecoffeedubai
+                    taken_at: 1764281461
+                    taken_at_iso: 2025-11-27T22:11:01.000Z
                     caption: |-
-                      the most important day of the year🫶
+                      Who needs a coffee?
+                      Take this as your sign to order one.
 
-                      #fyp #nationalcoffeeday☕️ #nationalcoffeeday #coffee #latterecipe
+                      📍 S-14 Al Garhoud Business Center, Dubai
+                      🕒 Mon–Sat: 7 AM–9 PM | Sun: 9:30 AM–8 PM
+
+                      #EteteCoffeeDuba…
                     media_type: reel
                     pinned: false
-                    thumbnail_url: https://instagram.fsjc1-4.fna.fbcdn.net/v/t51.71878-15/828443416_1756858129566676_6625939589098108439_n.jpg
+                    thumbnail_url: https://scontent-lga3-2.cdninstagram.com/v/t51.71878-15/587966599_698623063306634_4273417339304580414_n.jpg
                     media:
-                      - id: "3996898910693261359"
+                      - id: "3775388867949170453"
                         type: video
-                        image_url: https://instagram.fsjc1-4.fna.fbcdn.net/v/t51.71878-15/828443416_1756858129566676_6625939589098108439_n.jpg
-                        video_url: https://instagram.fsjc1-4.fna.fbcdn.net/o1/v/t2/f2/m86/AQNQ84Dk32MfIs7857-djyxgkThJtejegVOuWaQvb59HNvg7yiYrJaAouDruIMK1SzNIksJaAMfjGZB4CXX3r48jVL6pJKeygWEhWbk.…
+                        image_url: https://scontent-lga3-2.cdninstagram.com/v/t51.71878-15/587966599_698623063306634_4273417339304580414_n.jpg
+                        video_url: https://scontent-lga3-1.cdninstagram.com/o1/v/t2/f2/m86/AQO1ATTj0hBOkLWaQqVxpnaOyLNnQhoCRwha8k_yi2WjyLZxJSwKFLbQXU-b7-fnJn4kTnaWWh9T9RbrRhAJNQgatjkmpaZHMZNbhLo…
                         width: 1080
                         height: 1920
-                        video_duration: 11.566
-                    likes: 3
-                    comments: 19
-                    shares: 1532
-                    reposts: 325
-                    views: 662206
-                    saves: 437
-                    video_duration: 11.566
-                    counts_hidden: true
+                        video_duration: 7.012
+                    likes: 26628
+                    comments: 177
+                    shares: 19412
+                    reposts: 853
+                    views: 1290459
+                    saves: null
+                    video_duration: 7.012
+                    counts_hidden: false
+                  - id: "3759329587339814426"
+                    shortcode: DQr0leHAWYa
+                    url: https://www.instagram.com/reel/DQr0leHAWYa/
+                    owner:
+                      id: "6799563409"
+                      username: sipsbylilly
+                    taken_at: 1762367056
+                    taken_at_iso: 2025-11-05T18:24:16.000Z
+                    caption: |-
+                      daily affirmations 🤲
+
+                      details:
+                      - ice
+                      - butter pecan syrup
+                      - cinnamon
+                      - whole milk
+                      - single shot
+
+                      #icedcoffee #coffee #coffeeislife #homecafé #pecanpie #pecan
+                    media_type: reel
+                    pinned: false
+                    thumbnail_url: https://scontent-lga3-2.cdninstagram.com/v/t51.71878-15/573067920_1751584825549262_7946811511755409430_n.jpg
+                    media:
+                      - id: "3759329587339814426"
+                        type: video
+                        image_url: https://scontent-lga3-2.cdninstagram.com/v/t51.71878-15/573067920_1751584825549262_7946811511755409430_n.jpg
+                        video_url: https://scontent-lga3-1.cdninstagram.com/o1/v/t16/f2/m69/AQNFISjtXoivUMNBqisAhkcHrMM2wWPizwNTRtLWBEVSONXNjcGRCGSleKFi1KkVkQTmfLC7RedGXpvymk3ThUMv.mp4
+                        width: 1080
+                        height: 1920
+                        video_duration: 9.613
+                    likes: 45087
+                    comments: 198
+                    shares: 6905
+                    reposts: 1254
+                    views: 1229610
+                    saves: null
+                    video_duration: 9.613
+                    counts_hidden: false
                 next_cursor: c1.ryg6VkAgkE2BcPyGM0q6ADwLG1KAGWvXyxXcleap6rtdnm6USXXD4rRRujLUjticHxS2vixe2jbdlG4LggGvIE1ISp6sYLXI6XWcb66UIrM_RMPDKCUhQylnCgNoMsPrfzM
                 has_more: true
         "400":
@@ -3111,7 +3139,7 @@ paths:
       tags:
         - Search
       summary: The top posts for a text
-      description: The top posts Instagram shows for a text (q). Pass next_cursor back as cursor for the next page. Page size follows Instagram and varies by endpoint.
+      description: The top posts and reels Instagram shows for a text (q). Pass next_cursor back as cursor for the next page. Page size follows Instagram and varies by endpoint.
       parameters:
         - name: q
           in: query
@@ -3151,61 +3179,78 @@ paths:
                 type: object
               example:
                 posts:
-                  - id: "3898399144668111359"
-                    shortcode: DYZ5V4SoSH_
-                    url: https://www.instagram.com/p/DYZ5V4SoSH_/
+                  - id: "3775388867949170453"
+                    shortcode: DRk4CwrEw8V
+                    url: https://www.instagram.com/reel/DRk4CwrEw8V/
                     owner:
-                      id: "4770236969"
-                      username: dero_de_barista
-                    taken_at: 1778945418
-                    taken_at_iso: 2026-05-16T15:30:18.000Z
-                    caption: null
-                    media_type: photo
-                    pinned: false
-                    thumbnail_url: https://scontent-lga3-2.cdninstagram.com/v/t51.82787-15/675488284_18398283529156970_1003802125802217977_n.jpg
-                    media:
-                      - id: "3898399144668111359"
-                        type: image
-                        image_url: https://scontent-lga3-2.cdninstagram.com/v/t51.82787-15/675488284_18398283529156970_1003802125802217977_n.jpg
-                        video_url: null
-                        width: 1720
-                        height: 2293
-                        video_duration: null
-                    likes: null
-                    comments: null
-                    shares: null
-                    reposts: 131
-                    views: null
-                    saves: null
-                    video_duration: null
-                    counts_hidden: false
-                  - id: "3928052026289597017"
-                    shortcode: DaDPoGWPqpZ
-                    url: https://www.instagram.com/reel/DaDPoGWPqpZ/
-                    owner:
-                      id: "42749719970"
-                      username: hercafediaries04
-                    taken_at: 1782480352
-                    taken_at_iso: 2026-06-26T13:25:52.000Z
-                    caption: null
+                      id: "64267544477"
+                      username: etetecoffeedubai
+                    taken_at: 1764281461
+                    taken_at_iso: 2025-11-27T22:11:01.000Z
+                    caption: |-
+                      Who needs a coffee?
+                      Take this as your sign to order one.
+
+                      📍 S-14 Al Garhoud Business Center, Dubai
+                      🕒 Mon–Sat: 7 AM–9 PM | Sun: 9:30 AM–8 PM
+
+                      #EteteCoffeeDuba…
                     media_type: reel
                     pinned: false
-                    thumbnail_url: https://scontent-lga3-3.cdninstagram.com/v/t51.71878-15/731633267_4472076333039084_743720058825848691_n.jpg
+                    thumbnail_url: https://scontent-lga3-2.cdninstagram.com/v/t51.71878-15/587966599_698623063306634_4273417339304580414_n.jpg
                     media:
-                      - id: "3928052026289597017"
+                      - id: "3775388867949170453"
                         type: video
-                        image_url: https://scontent-lga3-3.cdninstagram.com/v/t51.71878-15/731633267_4472076333039084_743720058825848691_n.jpg
-                        video_url: https://scontent-lga3-3.cdninstagram.com/o1/v/t2/f2/m86/AQMbChvUUwlwPeHN7NB0fZvMMELU2LeeJrZrZeulk5X-XORGzzjQwsmd8Rzo8wRWSFiTt_JKO9IygBgIoNzpUdyBuS_baGXR05La7JM…
+                        image_url: https://scontent-lga3-2.cdninstagram.com/v/t51.71878-15/587966599_698623063306634_4273417339304580414_n.jpg
+                        video_url: https://scontent-lga3-1.cdninstagram.com/o1/v/t2/f2/m86/AQO1ATTj0hBOkLWaQqVxpnaOyLNnQhoCRwha8k_yi2WjyLZxJSwKFLbQXU-b7-fnJn4kTnaWWh9T9RbrRhAJNQgatjkmpaZHMZNbhLo…
                         width: 1080
                         height: 1920
-                        video_duration: 13.5
-                    likes: null
-                    comments: null
-                    shares: 10140
-                    reposts: 449
-                    views: 982302
-                    saves: 7748
-                    video_duration: 13.5
+                        video_duration: 7.012
+                    likes: 26628
+                    comments: 177
+                    shares: 19412
+                    reposts: 853
+                    views: 1290459
+                    saves: null
+                    video_duration: 7.012
+                    counts_hidden: false
+                  - id: "3759329587339814426"
+                    shortcode: DQr0leHAWYa
+                    url: https://www.instagram.com/reel/DQr0leHAWYa/
+                    owner:
+                      id: "6799563409"
+                      username: sipsbylilly
+                    taken_at: 1762367056
+                    taken_at_iso: 2025-11-05T18:24:16.000Z
+                    caption: |-
+                      daily affirmations 🤲
+
+                      details:
+                      - ice
+                      - butter pecan syrup
+                      - cinnamon
+                      - whole milk
+                      - single shot
+
+                      #icedcoffee #coffee #coffeeislife #homecafé #pecanpie #pecan
+                    media_type: reel
+                    pinned: false
+                    thumbnail_url: https://scontent-lga3-2.cdninstagram.com/v/t51.71878-15/573067920_1751584825549262_7946811511755409430_n.jpg
+                    media:
+                      - id: "3759329587339814426"
+                        type: video
+                        image_url: https://scontent-lga3-2.cdninstagram.com/v/t51.71878-15/573067920_1751584825549262_7946811511755409430_n.jpg
+                        video_url: https://scontent-lga3-1.cdninstagram.com/o1/v/t16/f2/m69/AQNFISjtXoivUMNBqisAhkcHrMM2wWPizwNTRtLWBEVSONXNjcGRCGSleKFi1KkVkQTmfLC7RedGXpvymk3ThUMv.mp4
+                        width: 1080
+                        height: 1920
+                        video_duration: 9.613
+                    likes: 45087
+                    comments: 198
+                    shares: 6905
+                    reposts: 1254
+                    views: 1229610
+                    saves: null
+                    video_duration: 9.613
                     counts_hidden: false
                 next_cursor: c1.ryg6VkAgkE2BcPyGM0q6ADwLG1KAGWvXyxXcleap6rtdnm6USXXD4rRRujLUjticHxS2vixe2jbdlG4LggGvIE1ISp6sYLXI6XWcb66UIrM_RMPDKCUhQylnCgNoMsPrfzM
                 has_more: true
@@ -3241,6 +3286,7 @@ paths:
             type: string
             maxLength: 700
       x-units: 1
+      x-price: "Fixed: $0.50 per 1,000"
       responses:
         "200":
           description: "The answer. The example is a real one, shortened: long lists and texts are cut."
@@ -3315,6 +3361,7 @@ paths:
             type: string
             maxLength: 200
       x-units: 1
+      x-price: "Fixed: $0.50 per 1,000"
       responses:
         "200":
           description: "The answer. The example is a real one, shortened: long lists and texts are cut."
@@ -3336,18 +3383,18 @@ paths:
               schema:
                 type: object
               example:
-                id: null
-                sec_uid: null
+                id: "127905465618821121"
+                sec_uid: MS4wLjABAAAAwAg0rSzO65WQfz4RzQgGv2Xdv108BgPXhRrrmNVIHQZ9PO8-flwwRtEppYTS0OjA
                 username: khaby.lame
                 full_name: Khabane lame
                 bio: Se vuoi ridere sei nel posto giusto😎 If u wanna laugh u r in the right place😎
                 profile_pic_url: https://p16-common.tiktokcdn.com/tos-useast8-avt-0068-tx2/08987e23b94057953fd4f1738694bf5f~tplv-tiktokx-cropcenter:720:720.webp
-                followers: 162979750
-                following: null
-                likes: null
-                videos: null
+                followers: 162904177
+                following: 82
+                likes: 2694243788
+                videos: 1360
                 verified: true
-                is_private: null
+                is_private: false
         "400":
           $ref: "#/components/responses/Error400"
         "401":
@@ -3387,6 +3434,7 @@ paths:
             type: string
             maxLength: 4100
       x-units: 1
+      x-price: "Fixed: $0.50 per 1,000"
       responses:
         "200":
           description: "The answer. The example is a real one, shortened: long lists and texts are cut."
@@ -3487,6 +3535,7 @@ paths:
             type: string
             maxLength: 200
       x-units: 1
+      x-price: "Fixed: $0.50 per 1,000"
       responses:
         "200":
           description: "The answer. The example is a real one, shortened: long lists and texts are cut."
@@ -3550,6 +3599,7 @@ paths:
             type: string
             maxLength: 4100
       x-units: 1
+      x-price: "Fixed: $0.50 per 1,000"
       responses:
         "200":
           description: "The answer. The example is a real one, shortened: long lists and texts are cut."
@@ -3639,6 +3689,7 @@ paths:
             type: string
             maxLength: 4100
       x-units: 1
+      x-price: "Fixed: $0.50 per 1,000"
       responses:
         "200":
           description: "The answer. The example is a real one, shortened: long lists and texts are cut."
@@ -3728,6 +3779,7 @@ paths:
             type: string
             maxLength: 4100
       x-units: 1
+      x-price: "Fixed: $0.50 per 1,000"
       responses:
         "200":
           description: "The answer. The example is a real one, shortened: long lists and texts are cut."
@@ -4229,8 +4281,6 @@ paths:
                     spent_usd: 0.144
         "401":
           $ref: "#/components/responses/Error401"
-        "403":
-          $ref: "#/components/responses/Error403"
         "429":
           $ref: "#/components/responses/Error429"
         "500":
@@ -4329,7 +4379,7 @@ components:
                 fields:
                   - username
     Error402:
-      description: "- `credits_exhausted`: No credits left. Top up your API balance to continue."
+      description: "- `credits_exhausted`: No credits left. Top up your API balance in the dashboard to continue."
       headers:
         X-Request-Id:
           $ref: "#/components/headers/X-Request-Id"
@@ -4349,16 +4399,21 @@ components:
                 enum:
                   - credits_exhausted
                 description: The code to test for in your program.
+              topup_url:
+                type: string
+                format: uri
+                description: "Only with credits_exhausted: the page where you top up the balance."
+              free_requests_with_telegram:
+                type: integer
+                description: "Only with credits_exhausted, and only when the account has no Telegram linked: how many free requests linking Telegram gives."
           examples:
             credits_exhausted:
               summary: credits_exhausted
               value:
-                error: No credits left. Top up your API balance to continue.
+                error: No credits left. Top up your API balance in the dashboard to continue.
                 code: credits_exhausted
     Error403:
-      description: |-
-        - `telegram_required`: Link your Telegram account to use the API.
-        - `private_account`: This account is private.
+      description: "- `private_account`: This account is private."
       headers:
         X-Request-Id:
           $ref: "#/components/headers/X-Request-Id"
@@ -4376,19 +4431,9 @@ components:
               code:
                 type: string
                 enum:
-                  - telegram_required
                   - private_account
                 description: The code to test for in your program.
-              link_url:
-                type: string
-                format: uri
-                description: "Only with telegram_required: the Telegram link that links your account."
           examples:
-            telegram_required:
-              summary: telegram_required
-              value:
-                error: Link your Telegram account to use the API.
-                code: telegram_required
             private_account:
               summary: private_account
               value:

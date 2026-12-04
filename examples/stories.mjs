@@ -29,7 +29,6 @@ try {
 } catch (err) {
   if (!(err instanceof StoriesFlyError)) throw err;
   console.error(`${err.code} (HTTP ${err.status}): ${err.message}`);
-  if (err.code === "telegram_required") console.error(`Link your Telegram account: ${err.linkUrl}`);
-  if (err.code === "credits_exhausted") console.error("Top up at https://storiesfly.com/developers/dashboard");
+  if (err.code === "credits_exhausted") console.error(`Top up at ${err.topupUrl ?? "https://storiesfly.com/developers/dashboard"}`);
   process.exit(1);
 }

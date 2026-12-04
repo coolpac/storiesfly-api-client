@@ -27,8 +27,11 @@ export interface CursorParam {
   cursor?: string;
 }
 
-/** Which posts of a hashtag: the top ones (the default), the newest, or reels. */
-export type HashtagSort = "top" | "recent" | "reels";
+/**
+ * Which posts of a hashtag: the top ones, posts and reels together (the default), or reels only.
+ * Instagram no longer lists a hashtag's posts by date, so `recent` is gone: the API answers it with `400`.
+ */
+export type HashtagSort = "top" | "reels";
 
 /** Which posts of a place: the top ones (the default) or the newest. */
 export type LocationSort = "top" | "recent";

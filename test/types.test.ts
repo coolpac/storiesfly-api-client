@@ -112,6 +112,8 @@ async function typeChecks(client: StoriesFly, signal: AbortSignal): Promise<void
   await client.user.profile({ username: "instagram", cursor: "c1.x" });
   // @ts-expect-error: a sort the endpoint does not know
   await client.hashtag.posts({ name: "coffee", sort: "bogus" });
+  // @ts-expect-error: Instagram no longer lists a hashtag by date; a place still is
+  await client.hashtag.posts({ name: "coffee", sort: "recent" });
   // @ts-expect-error: the places of a point need both lat and lng
   await client.location.search({ lat: 1 });
   // @ts-expect-error: q is required

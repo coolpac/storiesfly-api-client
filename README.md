@@ -15,8 +15,8 @@ npm install storiesfly
 
 ## Get a key
 
-1. Sign in with Telegram at <https://storiesfly.com/developers/dashboard>.
-2. Create a key there. A new account gets 100 free requests, so you can try every call before you pay.
+1. Sign in with Google or Telegram at <https://storiesfly.com/developers/dashboard>.
+2. Create a key there. A new account gets 10 free requests, and linking Telegram in the dashboard brings them up to 100, so you can try every call before you pay.
 
 Keep the key on your server. Anyone who has it can spend your balance.
 
@@ -134,7 +134,7 @@ File links are temporary, so download them right away. `client.account()` also s
 The same data is available to AI assistants at `https://storiesfly.com/mcp`, with no code. Details: <https://storiesfly.com/developers/mcp>.
 
 - In Claude Code: `claude mcp add --transport http storiesfly https://storiesfly.com/mcp`
-- ChatGPT and Claude connect to the same address and sign in with Telegram.
+- ChatGPT and Claude connect to the same address and sign in with Google or Telegram.
 
 ## What a call cost: response meta
 
@@ -179,7 +179,7 @@ try {
 }
 ```
 
-Other fields: `fields` (with `bad_request`, the names of the refused parameters), `linkUrl` (with `telegram_required`, the link that links your account to Telegram), `url` (the URL called; it holds no key) and `body` (the parsed error body).
+Other fields: `fields` (with `bad_request`, the names of the refused parameters), `topupUrl` (with `credits_exhausted`, the page where you top up), `freeRequestsWithTelegram` (with `credits_exhausted` on an account without Telegram, how many free requests linking Telegram gives), `url` (the URL called; it holds no key) and `body` (the parsed error body).
 
 You are charged for answers: a `200`, `not_found` and `private_account`. A wrong parameter, a rate limit and an empty balance cost nothing, and a failure on our side is refunded. `err.meta.unitsCharged` and `X-Units-Charged` say what a call took.
 
@@ -190,8 +190,7 @@ You are charged for answers: a `200`, `not_found` and `private_account`. A wrong
 | 403 | `private_account` | yes | The call reached a private account. |
 | 400 | `bad_request` | no | A parameter is missing or invalid. `fields` names it. |
 | 401 | `unauthorized` | no | The key is missing or wrong. |
-| 402 | `credits_exhausted` | no | No credits left. Top up your balance. |
-| 403 | `telegram_required` | no | The account behind the key is not linked to Telegram. `linkUrl` has the link. |
+| 402 | `credits_exhausted` | no | No credits left. Top up your balance: `topupUrl` has the page. |
 | 404 | `unknown_endpoint` | no | No such endpoint. |
 | 429 | `rate_limited` | no | Too many requests per second. |
 | 500 | `internal_error` | refunded | A fault on our side. |
@@ -273,7 +272,7 @@ Parameters, in short:
 - Account calls (`user.*`, `shop.storefront`) take `{ username }` or `{ id }`. The calls with a cursor also take `cursor`. `user.followersSearch` and `user.followingSearch` also take `q`.
 - Post calls (`post.*`) take `{ url }`, `{ code }` (the part of the link after `/p/` or `/reel/`) or `{ id }`. `post.comments` takes `cursor`. `post.commentReplies` also takes `comment_id`.
 - `story.get` and `highlight.get` take `{ url }` or `{ id }`.
-- `hashtag.posts` takes `name`, `sort` (`top`, `recent` or `reels`; keep it the same from page to page) and `cursor`. `location.posts` takes `id`, `sort` (`top` or `recent`) and `cursor`.
+- `hashtag.posts` takes `name`, `sort` (`top` for posts and reels together, or `reels`; keep it the same from page to page) and `cursor`. Instagram no longer lists a hashtag by date, so `recent` is answered with `400`. `location.posts` takes `id`, `sort` (`top` or `recent`) and `cursor`.
 - `location.search` takes `q`, or `lat` and `lng`. The `search.*` calls take `q`, 1 to 100 characters.
 - `post.get` returns the whole post: `media` (the links to its pictures and video, one entry per slide of a carousel), caption, owner, time, and the numbers. It is the same shape as an item of `user.posts`, `user.reels`, `hashtag.posts` and the other lists of posts, and `resolve` returns it for a post link.
 
@@ -304,8 +303,8 @@ What else changed:
 - Methods are grouped by resource: `client.user.profile()`, `client.post.get()`, `client.search.users()`. Every method takes one object of parameters.
 - Answers use the API's own `snake_case` names, and `null` for a value that is missing: `fullName` is now `full_name`, `profilePicUrl` is `profile_pic_url`, `isPrivate` is `is_private`, `takenAt` is `taken_at`.
 - `StoriesFlyError` has `code`, `requestId` and `retryAfterMs`. The 0.x fields `rateLimit`, `retryAfterSec`, `requiresUpgrade`, `isRateLimited` and `method` are gone. Compare `err.code` with `rate_limited`, `credits_exhausted` and the rest. A `429` is now retried for you.
-- The old plans (DEV, Starter, Growth, Scale, and the Tracker plans), their daily quotas and the 60 requests a minute burst limit are gone. v1 bills from a prepaid balance, per request, with 100 free requests for a new account. See [Pricing](#pricing).
-- A key from before works on v1 once the account behind it is linked to Telegram. Until then v1 answers `telegram_required`, and `err.linkUrl` has the link.
+- The old plans (DEV, Starter, Growth, Scale, and the Tracker plans), their daily quotas and the 60 requests a minute burst limit are gone. v1 bills from a prepaid balance, per request, with free requests for a new account. See [Pricing](#pricing).
+- A key from before works on v1 as it is, on the balance of its account. Linking Telegram is optional and adds free requests.
 - The tracker, shadow ban and outbound analytics endpoints still answer over HTTP, but 1.0 does not wrap them. To keep using them, stay on `storiesfly@0` or call them yourself. The older `/api/stories`, `/api/profile`, `/api/highlights`, `/api/media` and `/api/download` endpoints that 0.x calls keep working for existing free keys until 2026-12-31. Details: <https://storiesfly.com/developers/docs/legacy>.
 
 ## FAQ
@@ -323,7 +322,7 @@ Yes. `client.tiktok.video({ url })` returns `video_url` without the watermark, a
 Yes, through the MCP server at `https://storiesfly.com/mcp`. See [Use it from ChatGPT and Claude (MCP)](#use-it-from-chatgpt-and-claude-mcp).
 
 **How is it priced?**
-Per request, from prepaid balance. A new account gets 100 free requests, once. See [Pricing](#pricing).
+Per request, from prepaid balance. A new account gets 10 free requests, and 100 in total once Telegram is linked. See [Pricing](#pricing).
 
 ## Not affiliated
 

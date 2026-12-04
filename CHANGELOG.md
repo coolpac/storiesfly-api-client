@@ -1,5 +1,23 @@
 # Changelog
 
+## 1.2.0 - 2026-12-04
+
+The client follows what the API changed in November 2026. The full list is at <https://storiesfly.com/developers/changelog>.
+
+### Changed
+
+- `hashtag.posts`: `sort` is `top` or `reels`. `recent` is removed from the type, because Instagram closed the list of a hashtag's posts by date on November 10 and the API answers `sort=recent` with `400`. `top` returns posts and reels together. `location.posts` still takes `recent`.
+- `openapi.json` and `openapi.yaml` are the spec as served today. The TikTok endpoints carry their fixed price as `x-price`, and `search.top` and `search.reels` describe the lists Instagram serves now.
+- README: you can sign in with Google or Telegram, and a key works without Telegram.
+
+### Added
+
+- `StoriesFlyError.topupUrl` and `StoriesFlyError.freeRequestsWithTelegram`, read from the `402 credits_exhausted` answer.
+
+### Deprecated
+
+- The code `telegram_required` and `StoriesFlyError.linkUrl`. The API stopped sending the code on November 18: an account without Telegram works on its balance. Both stay in the types so that code written for 1.1 compiles.
+
 ## 1.1.0 - 2026-10-28
 
 ### Added

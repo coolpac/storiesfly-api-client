@@ -240,7 +240,9 @@ test("every error code of the spec is one the client knows", () => {
   for (const response of Object.values(spec.components.responses)) {
     for (const code of response.content["application/json"].schema.properties.code.enum) inSpec.add(code);
   }
-  assert.ok(inSpec.size >= 10);
+  // Nine since November 2026: the API no longer sends `telegram_required`, which the client keeps only for old code.
+  assert.ok(inSpec.size >= 9);
+  assert.ok(!inSpec.has("telegram_required"));
   for (const code of inSpec) assert.ok(known.has(code), `${code} is in the spec but not in API_ERROR_CODES`);
 });
 
@@ -270,7 +272,7 @@ test("the README table has a row for every path of the spec, with its units", ()
 test("the version in the code is the version in package.json", () => {
   const pkg = JSON.parse(readText("package.json")) as { version: string };
   assert.equal(VERSION, pkg.version);
-  assert.equal(pkg.version, "1.1.0");
+  assert.equal(pkg.version, "1.2.0");
 });
 
 test("the changelog has an entry for this version", () => {

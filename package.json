@@ -1,6 +1,6 @@
 {
   "name": "storiesfly",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "TypeScript client for the StoriesFly API: Instagram and TikTok profiles, stories, posts, reels, videos without the watermark, comments, followers and following lists, reposts, hashtags, places and search, plus a download call. Also available in ChatGPT and Claude through MCP. No login, pay per request.",
   "license": "MIT",
   "type": "module",

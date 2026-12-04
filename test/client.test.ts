@@ -217,7 +217,8 @@ interface ErrorCase {
 const ERROR_CASES: ErrorCase[] = [
   { status: 400, code: "bad_request", extra: { fields: ["username"] } },
   { status: 401, code: "unauthorized" },
-  { status: 402, code: "credits_exhausted" },
+  { status: 402, code: "credits_exhausted", extra: { topup_url: "https://storiesfly.com/developers/dashboard", free_requests_with_telegram: 90 } },
+  { status: 402, code: "credits_exhausted", extra: { topup_url: "https://storiesfly.com/developers/dashboard" } },
   { status: 403, code: "telegram_required", extra: { link_url: "https://t.me/example_bot?start=link" } },
   { status: 403, code: "private_account", headers: { "x-units-charged": "1" } },
   { status: 404, code: "not_found", headers: { "x-units-charged": "1" } },
@@ -252,6 +253,8 @@ for (const c of ERROR_CASES) {
     assert.ok(err.message.includes(c.code) && err.message.includes(`sentence for ${c.code}`) && err.message.includes(String(c.status)));
     assert.deepEqual(err.fields, c.extra?.fields ?? null);
     assert.equal(err.linkUrl, (c.extra?.link_url as string | undefined) ?? null);
+    assert.equal(err.topupUrl, (c.extra?.topup_url as string | undefined) ?? null);
+    assert.equal(err.freeRequestsWithTelegram, (c.extra?.free_requests_with_telegram as number | undefined) ?? null);
     assert.equal(err.retryAfterMs, c.headers?.["retry-after"] ? Number(c.headers["retry-after"]) * 1000 : null);
     assert.equal(err.meta?.unitsCharged, c.headers?.["x-units-charged"] ? Number(c.headers["x-units-charged"]) : null);
     assert.equal(calls.length, 1);

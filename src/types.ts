@@ -263,7 +263,7 @@ export interface HighlightDetail extends Highlight {
 
 export interface HashtagPostsPage extends PageInfo {
   name: string;
-  sort: "top" | "recent" | "reels";
+  sort: "top" | "reels";
   posts: Post[];
 }
 

@@ -1,6 +1,11 @@
 import type { ResponseMeta } from "./types.js";
 
-/** The codes the API sends in the `code` field of an error body. */
+/**
+ * The codes the API sends in the `code` field of an error body.
+ *
+ * `telegram_required` is kept so that code written for 1.1 still compiles. The API
+ * stopped sending it on 18 November 2026: a key works without Telegram.
+ */
 export const API_ERROR_CODES = [
   "bad_request",
   "unauthorized",
@@ -43,6 +48,8 @@ export interface StoriesFlyErrorInit {
   retryAfterMs?: number | null;
   fields?: readonly string[] | null;
   linkUrl?: string | null;
+  topupUrl?: string | null;
+  freeRequestsWithTelegram?: number | null;
   meta?: ResponseMeta | null;
   body?: unknown;
   cause?: unknown;
@@ -75,8 +82,15 @@ export class StoriesFlyError extends Error {
   readonly retryAfterMs: number | null;
   /** With `bad_request`: the names of the parameters that were refused. */
   readonly fields: readonly string[] | null;
-  /** With `telegram_required`: the Telegram link that links the account. */
+  /**
+   * With `telegram_required`: the Telegram link that links the account.
+   * @deprecated The API no longer sends `telegram_required`, so this is always null.
+   */
   readonly linkUrl: string | null;
+  /** With `credits_exhausted`: the page where you top up the balance. */
+  readonly topupUrl: string | null;
+  /** With `credits_exhausted`, when the account has no Telegram linked: how many free requests linking Telegram gives. */
+  readonly freeRequestsWithTelegram: number | null;
   /** The billing headers of the failed call. `meta.unitsCharged` says whether it was charged. Null when no answer came. */
   readonly meta: ResponseMeta | null;
   /** The full URL that was called. It holds no key. */
@@ -93,6 +107,8 @@ export class StoriesFlyError extends Error {
     this.retryAfterMs = init.retryAfterMs ?? null;
     this.fields = init.fields ?? null;
     this.linkUrl = init.linkUrl ?? null;
+    this.topupUrl = init.topupUrl ?? null;
+    this.freeRequestsWithTelegram = init.freeRequestsWithTelegram ?? null;
     this.meta = init.meta ?? null;
     this.url = init.url;
     this.body = init.body ?? null;

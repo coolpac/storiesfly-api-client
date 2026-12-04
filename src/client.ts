@@ -165,6 +165,8 @@ function errorFromResponse(raw: Raw, url: string): StoriesFlyError {
       message: `StoriesFly API ${raw.status} ${code}: ${sentence}`,
       fields,
       linkUrl: typeof body.link_url === "string" ? body.link_url : null,
+      topupUrl: typeof body.topup_url === "string" ? body.topup_url : null,
+      freeRequestsWithTelegram: typeof body.free_requests_with_telegram === "number" ? body.free_requests_with_telegram : null,
       body,
     });
   }
